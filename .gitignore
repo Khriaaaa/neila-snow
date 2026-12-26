@@ -1,0 +1,27 @@
+# OS / 编辑器垃圾
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node（本项目零依赖）
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 测试/构建产物
+coverage/
+dist/
+*.log
+
+# 运行时数据（本仓库不含任何私密数据，这里只是保险）
+data/
+config.json
+.env
+.env.*
+*.bak
+*.bak-*
+*.bak.*
+*.orig

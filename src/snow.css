@@ -1,0 +1,35 @@
+/* NeilaSnow v1.0.0 — 样式（来自 Neila 项目 modules/snow/style.css，原规则一字未改，仅补充注释）
+ *
+ * z-index 关系（沿用原站设定）：
+ *   #xm-snowfall  z-index: 99996   全屏飘落雪花层（fixed，pointer-events:none）
+ *   #xm-snowdrop  z-index: 63      内联样式写在 JS 里（雪块/雪粉/金星粒子层，fixed，pointer-events:none）
+ *   .xm-cap-cv    z-index: 6       内联写在 JS 里（卡片内的积雪盖小 canvas，absolute，pointer-events:none）
+ * 三层都是 pointer-events:none，所以永远不会挡住页面原本的点击与滚动。
+ */
+
+#xm-snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+#xm-snowfall { z-index: 99996; }
+#xm-snow-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: .45;
+  transition: opacity .25s ease;
+}
+#xm-snow-btn.snow-on { opacity: .95; }
+#xm-snow-btn-row { display: flex; justify-content: center; }
+
+/* 卡片雪盖（样式由 JS 内联设置，这里只留一个可选的过渡，便于自定义皮肤；默认不产生任何视觉变化） */
+.xm-cap-cv { display: block; }

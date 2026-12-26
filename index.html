@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neila Snow — 下雪 / 卡片积雪盖 / 点击塌雪 演示</title>
+<link rel="stylesheet" href="src/snow.css?v=f0cec022">
+<link rel="stylesheet" href="demo/demo.css?v=17c1fd47">
+</head>
+<body>
+
+<header class="bar">
+  <span class="hint" id="hint">点击卡片顶部积雪试试</span>
+  <button type="button" class="chip" id="btn-theme">🌙 夜晚</button>
+  <button type="button" class="chip" id="btn-lang">FR</button>
+  <div id="rose-egg-row"></div><!-- 原版 ❄/✧ 按钮的宿主，缺省时雪脚本会自己找这里 -->
+</header>
+
+<main class="wall">
+
+  <article class="lumicard">
+    <h2>雪山日出</h2>
+    <p>清晨六点，第一缕光落在山脊上，雪面被染成很淡的橘色。</p>
+    <span class="tag">示例卡片 · lumicard</span>
+  </article>
+
+  <article class="rcard">
+    <h2>热可可配方</h2>
+    <p>可可粉一勺、牛奶一杯、一点盐，小火搅到冒热气，再撒几颗棉花糖。</p>
+    <span class="tag">示例卡片 · rcard</span>
+  </article>
+
+  <article class="it overflow-hidden">
+    <h2>围巾的系法</h2>
+    <p>对折绕颈一圈，把尾巴从环里穿过去，拉松一点更挡风。</p>
+    <span class="tag">示例卡片 · it（overflow:hidden，雪盖内嵌）</span>
+  </article>
+
+  <article class="lumicard">
+    <h2>窗上的霜花</h2>
+    <p>室内暖、室外冷，玻璃上就长出羽毛一样的冰晶纹路。</p>
+    <span class="tag">示例卡片 · lumicard</span>
+  </article>
+
+  <article class="rcard">
+    <h2>雪天走路</h2>
+    <p>步子小一点、重心低一点，脚下踩实了再挪，比平时慢两步最稳。</p>
+    <span class="tag">示例卡片 · rcard</span>
+  </article>
+
+  <article class="it">
+    <h2>周末待办</h2>
+    <p>晒被子 · 整理书架 · 把阳台的植物挪进屋里 · 早起看一次雪。</p>
+    <span class="tag">示例卡片 · it</span>
+  </article>
+
+  <article class="lumicard">
+    <h2>冬季星空</h2>
+    <p>空气干冷的时候星星更亮，找那条斜着的三连星就能认出猎户座。</p>
+    <span class="tag">示例卡片 · lumicard</span>
+  </article>
+
+  <article class="rcard overflow-hidden">
+    <h2>雪人三步法</h2>
+    <p>滚一大一小两个雪球，往上叠好，再用两根树枝和一颗胡萝卜收尾。</p>
+    <span class="tag">示例卡片 · rcard（overflow:hidden，雪盖内嵌）</span>
+  </article>
+
+  <article class="it">
+    <h2>炉火的声音</h2>
+    <p>木柴轻轻噼啪响，偶尔有一点火星跳出来，屋里就有了冬天的味道。</p>
+    <span class="tag">示例卡片 · it</span>
+  </article>
+
+  <article class="lumicard">
+    <h2>早睡的一晚</h2>
+    <p>关掉大灯，留一盏小灯，泡个热水脚，十点半就可以躺下。</p>
+    <span class="tag">示例卡片 · lumicard</span>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <p id="seasonNote">原版默认只在巴黎时间 12/24–12/26 自动开启；本演示默认强制开启（<code>forceSeason: true</code>），在地址后加 <code>?season=1</code> 可体验原季节限制。</p>
+  <p class="tiny">全部文案为本演示自编的中性示例，与任何真实站点数据无关。</p>
+</footer>
+
+<script src="src/snow.js?v=30d07876"></script>
+<script src="demo/demo.js?v=06fd54d6"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "zh": {
+    "snowOnLabel": "下雪中 · 点击关掉雪花",
+    "snowOffLabel": "下雪已关 · 点击打开雪花"
+  },
+  "fr": {
+    "snowOnLabel": "Neige activée · toucher pour l’arrêter",
+    "snowOffLabel": "Neige désactivée · toucher pour la relancer"
+  }
+}

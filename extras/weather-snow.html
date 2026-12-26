@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天气雪粒子（extras）— 从主站天气卡片抽出的 snow 分支</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a1020; color: #dfe8ff;
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  p { color: #93a4c4; font-size: 12.5px; margin: 6px 0; }
+  .sky { position: relative; width: 100%; height: 300px; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12); }
+  .sky canvas { display: block; width: 100%; height: 100%; }
+  code { background: rgba(255,255,255,.1); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>天气卡片的雪（weather = snow）</h1>
+  <p>原站天气卡片天空画布里的 <code>snow</code> 粒子分支：70 粒白色圆点，两层半径（<code>r</code> 与 <code>r * 1.9</code> 光晕，透明度 0.85 / 0.12），<code>v: 10 + q * 38</code> 缓慢下落 + <code>sin(now / 1200 + ph) * 14</code> 横摆。下面是它 2D 部分的独立复刻。</p>
+  <div class="sky"><canvas id="sky"></canvas></div>
+  <p>与核心 <code>src/snow.js</code> 的圣诞落雪不是同一套东西：这里只负责「天气实况 = 雪」，核心那套是「全站落雪 + 卡片雪盖 + 点击塌雪」。抽取来源见 <code>extras/SOURCES.md</code>。</p>
+</div>
+<script>
+(function () {
+  var cv = document.getElementById('sky'), k = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1, t = 0, f = { g: 'snow', p: [] };
+
+  /* fxBuild(f)：g === 'snow' 时 n = 70，粒子 {x, y, r: .6+q*1.6, v: 10+q*38, ph: r()*6.3} */
+  function fxBuild() {
+    var r = Math.random, n = { rain: 60, storm: 130, snow: 70 }[f.g] || 0;
+    f.p = Array.from({ length: n }, function () {
+      var q = r();
+      return { x: r() * W, y: r() * H, r: .6 + q * 1.6, v: 10 + q * 38, ph: r() * 6.3 };
+    });
+  }
+
+  function resize() {
+    var rect = cv.parentNode.getBoundingClientRect();
+    W = Math.max(120, Math.round(rect.width)); H = Math.max(120, Math.round(rect.height));
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    k.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fxBuild();
+  }
+
+  /* fxDraw(f, now) 的背景（简化：夜空 + 月亮，原实现背景是 WebGL 天空画布，这里不搬） */
+  function sky() {
+    var g = k.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0b1226'); g.addColorStop(.6, '#1b2742'); g.addColorStop(1, '#293a52');
+    k.fillStyle = g; k.fillRect(0, 0, W, H);
+    var gr = k.createRadialGradient(W * .78, H * .24, 0, W * .78, H * .24, 76);
+    gr.addColorStop(0, 'rgba(244,240,226,.26)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    k.fillStyle = gr; k.fillRect(W * .78 - 80, H * .24 - 80, 160, 160);
+    k.globalAlpha = .92; k.fillStyle = '#f4f0e2';
+    k.beginPath(); k.arc(W * .78, H * .24, 11, 0, 6.3); k.fill(); k.globalAlpha = 1;
+  }
+
+  function fxDraw(now) {
+    var dt = Math.min(.05, (now - (t || now)) / 1000); t = now;
+    k.clearRect(0, 0, W, H);
+    k.globalAlpha = 1;
+    sky();
+    /* ↓↓↓ 原样搬来：public/index.html 的 `if(g==='snow'){...}` 分支 ↓↓↓ */
+    k.fillStyle = '#fff';
+    for (var i = 0; i < f.p.length; i++) {
+      var s = f.p[i];
+      s.y += s.v * dt;
+      s.x += Math.sin(now / 1200 + s.ph) * 14 * dt;
+      if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; }
+      k.globalAlpha = .12; k.beginPath(); k.arc(s.x, s.y, s.r * 1.9, 0, 6.3); k.fill();
+      k.globalAlpha = .85; k.beginPath(); k.arc(s.x, s.y, s.r, 0, 6.3); k.fill();
+    }
+    k.globalAlpha = 1;
+    /* ↑↑↑ 原样结束 ↑↑↑ */
+    requestAnimationFrame(fxDraw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(fxDraw);
+})();
+</script>
+</body>
+</html>

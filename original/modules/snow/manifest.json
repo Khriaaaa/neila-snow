@@ -1,0 +1,7 @@
+{
+  "title": "圣诞落雪",
+  "version": "1.0.0",
+  "css": "style.css",
+  "js": "client.js",
+  "i18n": "i18n.json"
+}
